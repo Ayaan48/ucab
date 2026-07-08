@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import IntroVideo from './components/IntroVideo';
 
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -60,20 +58,6 @@ function AppRoutes() {
 }
 
 export default function App() {
-  // Show intro once per browser session
-  const [introDone, setIntroDone] = useState(
-    () => !!sessionStorage.getItem('ucab_intro_done')
-  );
-
-  const handleIntroDone = () => {
-    sessionStorage.setItem('ucab_intro_done', '1');
-    setIntroDone(true);
-  };
-
-  if (!introDone) {
-    return <IntroVideo onComplete={handleIntroDone} />;
-  }
-
   return (
     <Router>
       <AuthProvider>
